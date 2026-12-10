@@ -1,0 +1,373 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Nhật ký của mình</title>
+<link href="https://fonts.googleapis.com/css2?family=Mali:wght@500;700&family=Quicksand:wght@500;700&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#fff6f9;--ink:#5b4a6b;--soft:#8c7a9b;--lav:#e6dcff;--sky:#d6e8ff;--pink:#ffd6e5;--paper:#fffdf7;
+--red:#ffb8c4;--redbg:#ffe9ed;--yel:#ffe69a;--yelbg:#fff8dc;--grn:#b5ebcf;--grnbg:#e5f8ee}
+*{box-sizing:border-box}[hidden]{display:none!important}
+body{margin:0;min-height:100vh;color:var(--ink);font:500 16px/1.6 Quicksand,system-ui,sans-serif;
+background:radial-gradient(circle at 10% 8%,var(--sky) 0,transparent 30%),radial-gradient(circle at 92% 12%,var(--lav) 0,transparent 28%),radial-gradient(circle at 50% 105%,var(--pink) 0,transparent 38%),var(--bg);background-attachment:fixed}
+h1,h2{font-family:Mali,Quicksand,sans-serif;margin:0}h2{font-size:22px}
+.btn{border:0;border-radius:99px;padding:9px 18px;font:700 14px Quicksand,sans-serif;color:var(--ink);background:var(--pink);cursor:pointer;box-shadow:0 3px 0 #f3b5cd}
+.btn:active{transform:translateY(2px);box-shadow:0 1px 0 #f3b5cd}.btn:disabled{opacity:.4;cursor:default}
+.btn.l{background:var(--lav);box-shadow:0 3px 0 #cbbdee}.btn.m{background:#d4f1e4;box-shadow:0 3px 0 #a9d9c4}.btn.w{background:#fff;box-shadow:0 3px 0 #e6dcea}
+:focus-visible{outline:3px solid #c9b6f5;outline-offset:2px}
+label{display:block;font-weight:700;font-size:14px;margin-top:8px}
+input,select,textarea{width:100%;border:2px solid var(--lav);border-radius:14px;padding:8px 12px;font:inherit;color:var(--ink);background:#fff}
+textarea{min-height:70px;resize:vertical}
+small,.sm{color:var(--soft);font-size:13px;margin:0}.err{color:#c0577f;font-weight:700;font-size:14px;margin:6px 0 0}
+.row{display:flex;gap:8px;justify-content:center;flex-wrap:wrap;margin-top:12px}
+/* bìa */
+.cover{width:min(340px,86vw);aspect-ratio:3/4;margin:8vh auto 0;border-radius:10px 26px 26px 10px;background:linear-gradient(140deg,#ffd6e5,#e6dcff 70%,#d6e8ff);box-shadow:inset -12px 0 0 #f3b5cd,0 26px 50px rgba(160,120,190,.35);display:grid;place-items:center;text-align:center;cursor:pointer;transform-origin:left;transition:transform .8s,opacity .8s;border:0;color:var(--ink);font:inherit;padding:0}
+.cover.open{transform:perspective(1400px) rotateY(-105deg);opacity:0}
+.cv{background:var(--paper);border:3px dashed #f3b5cd;border-radius:22px;padding:26px 18px;width:74%}
+.cv h1{font-size:34px;line-height:1.2;margin:6px 0}.cv p{margin:0;color:var(--soft)}
+.hint{text-align:center;color:var(--soft);margin-top:18px}
+/* sổ */
+#book{max-width:980px;margin:0 auto;padding:24px 14px 60px}
+.spread{position:relative;display:grid;grid-template-columns:1fr 1fr;background:var(--paper);border-radius:10px 26px 26px 10px;box-shadow:0 26px 60px rgba(160,120,190,.35);overflow:hidden}
+.spread::before{content:"";position:absolute;left:50%;top:0;bottom:0;width:40px;transform:translateX(-50%);background:linear-gradient(90deg,transparent,rgba(180,150,200,.3),transparent);pointer-events:none}
+.pg{padding:28px 26px;min-height:560px;display:flex;flex-direction:column;gap:10px}
+.spread.out{animation:fo .2s forwards}.spread.in{animation:fi .25s}
+@keyframes fo{to{opacity:0;transform:perspective(1200px) rotateY(-8deg)}}@keyframes fi{from{opacity:0;transform:perspective(1200px) rotateY(8deg)}}
+.nav{display:flex;gap:8px;justify-content:center;align-items:center;flex-wrap:wrap;margin-top:22px}
+.nav span{min-width:110px;text-align:center;font-weight:700}
+.feat{display:flex;align-items:center;gap:14px;width:100%;text-align:left;border:3px solid var(--pink);border-radius:22px;padding:14px;background:#fff;cursor:pointer;color:var(--ink);font:inherit}
+.feat.b{border-color:var(--sky)}.feat:hover{transform:translateY(-2px)}
+.feat i{font-size:42px;font-style:normal;width:58px;text-align:center}.feat b{display:block;font-family:Mali,sans-serif;font-size:18px}
+.ph{display:grid;place-items:center;width:150px;height:180px;margin:2px auto;border:3px dashed var(--pink);border-radius:20px;overflow:hidden;cursor:pointer;color:var(--soft);font-weight:700;background:#fff;text-align:center;font-size:14px}
+.ph.s{width:100%;height:130px}.ph img{width:100%;height:100%;object-fit:cover}
+.strip{display:flex;gap:6px;font-size:24px}
+.moods{display:flex;gap:6px;flex-wrap:wrap}
+.moods button{flex:1;min-width:58px;border:3px solid transparent;border-radius:16px;background:var(--lav);padding:6px 2px;cursor:pointer;color:var(--ink);font:700 11px Quicksand,sans-serif}
+.moods i{display:block;font-size:26px;font-style:normal}.moods button[aria-pressed=true]{border-color:var(--ink);background:var(--yel)}
+.wd{margin:0;font-family:Mali,sans-serif;font-size:20px}
+textarea.lines{flex:1;min-height:320px;border:0;border-radius:0;background:repeating-linear-gradient(transparent 0 31px,#e9ddf5 31px 32px);font:500 17px/32px Mali,Quicksand,sans-serif;padding:0 4px;resize:none}
+.ft{display:flex;justify-content:space-between;align-items:center}
+@media(max-width:760px){.spread{grid-template-columns:1fr}.spread::before{display:none}.pg{min-height:0}}
+@media(prefers-reduced-motion:reduce){.cover,.spread.out,.spread.in{animation:none;transition:none}}
+/* hộp thoại */
+dialog{border:0;border-radius:28px;width:min(460px,93vw);max-height:92vh;padding:22px;color:var(--ink);background:var(--paper);box-shadow:0 20px 60px rgba(120,90,150,.35);text-align:center}
+dialog::backdrop{background:rgba(91,74,107,.42)}
+.jar{width:min(300px,100%);margin:10px auto}.lid{height:30px;width:68%;margin:0 auto;background:linear-gradient(#ffdce9,#ffc2d9);border-radius:14px 14px 6px 6px;box-shadow:inset 0 -5px 0 #f3a9c6;position:relative;z-index:2}
+.glass{position:relative;margin-top:-4px;padding:12px 10px;border:4px solid rgba(255,255,255,.95);border-radius:36px 36px 64px 64px;overflow:hidden;background:linear-gradient(135deg,#ffffff99,#ffffff33);box-shadow:0 16px 36px rgba(170,140,200,.3),inset 0 0 30px #fff}
+.sos{width:100%;border:2px solid var(--red);border-radius:99px;background:#fff;color:#c0577f;font:700 13px Quicksand,sans-serif;padding:7px;cursor:pointer;margin-bottom:4px}
+.band{position:relative;margin:5px 0;border-radius:20px;padding:20px 4px 4px;min-height:92px;border:2px solid transparent;transition:opacity .25s}
+.red{--c:var(--red);background:var(--redbg)}.yel{--c:var(--yel);background:var(--yelbg)}.grn{--c:var(--grn);background:var(--grnbg)}
+.band .tag{position:absolute;top:3px;left:12px;font-size:12px;font-weight:700;color:var(--soft)}
+.jar[data-a=red] .band:not(.red),.jar[data-a=yel] .band:not(.yel),.jar[data-a=grn] .band:not(.grn){opacity:.4}
+.jar[data-a=red] .red,.jar[data-a=yel] .yel,.jar[data-a=grn] .grn{box-shadow:0 0 0 3px var(--c)}
+.pills{display:flex;flex-wrap:wrap;justify-content:center}
+.pill{width:58px;height:24px;margin:4px;border:2px solid #fff;border-radius:99px;cursor:pointer;padding:0;font-size:10px;color:#d9648f;background:linear-gradient(90deg,var(--c) 50%,#fff 50%);transform:rotate(var(--r));box-shadow:0 3px 6px rgba(120,90,150,.22);transition:transform .15s}
+.pill:hover{transform:rotate(var(--r)) scale(1.14) translateY(-3px)}
+.z{border:3px solid transparent;border-radius:18px;padding:7px 12px;font:700 13px Quicksand,sans-serif;color:var(--ink);cursor:pointer;background:var(--c)}.z[aria-pressed=true]{border-color:var(--ink)}
+details{margin-top:14px;background:#fff;border-radius:18px;padding:10px 14px;text-align:left}summary{cursor:pointer;font-weight:700}
+.flip{perspective:900px;height:220px;margin:6px 0 12px}.fi{position:relative;width:100%;height:100%;transition:transform .6s;transform-style:preserve-3d}.flip.on .fi{transform:rotateY(180deg)}
+.face{position:absolute;inset:0;backface-visibility:hidden;border-radius:22px;padding:18px;display:flex;flex-direction:column;justify-content:center;align-items:center;gap:8px;background:var(--bg);border:3px solid var(--c)}.face.bk{transform:rotateY(180deg)}
+.face p{margin:0;font:500 18px/1.5 Mali,sans-serif}.face.bk p{font-size:16px}#tm{font:700 32px Mali,sans-serif}
+.ct,.lc{display:flex;gap:8px;align-items:center;text-align:left;background:#fff;border-radius:16px;padding:8px 12px;margin:8px 0}.ct b,.lc div{flex:1;min-width:0}.ct a{color:#c0577f;font-weight:700}
+.ct button{border:0;background:none;color:var(--soft);cursor:pointer;font-size:18px}
+.chips{display:flex;gap:6px;flex-wrap:wrap;margin-top:6px}.q{border:0;border-radius:99px;padding:5px 12px;font:700 13px Quicksand,sans-serif;background:var(--sky);color:var(--ink);cursor:pointer}
+.prev{display:grid;grid-template-columns:repeat(auto-fill,minmax(90px,1fr));gap:8px;margin-top:8px}.prev img,.rd img{width:100%;border-radius:12px;display:block}.rd{text-align:left;white-space:pre-wrap}
+.rd iframe,.rd video{width:100%;border:0;border-radius:14px}
+.btn.s{padding:5px 12px;font-size:13px}
+.pbox{background:var(--yelbg);border:2px dashed var(--yel);border-radius:18px;padding:10px 14px}.pbox p{margin:4px 0 8px;font-family:Mali,sans-serif}
+.cgrid{display:grid;grid-template-columns:repeat(5,1fr);gap:8px}
+.cell{position:relative;aspect-ratio:1;border:2px dashed #cbbdee;border-radius:16px;background:#fff center/cover;color:var(--soft);cursor:pointer;display:grid;place-items:center;font:700 24px Quicksand,sans-serif;padding:0;overflow:hidden;transition:transform .15s}
+.cell:hover{transform:translateY(-2px);border-color:#a995e6}
+.cell small{position:absolute;top:3px;left:6px;font:700 11px Mali,sans-serif;color:var(--ink);background:#ffffffcc;border-radius:99px;padding:0 5px}
+.cell.ok{background-color:var(--grnbg);border:2px solid var(--grn);color:#3f8f69;text-shadow:0 0 4px #fff}
+.feat.c{border-color:var(--grn)}
+.cp{display:grid;place-items:center;height:50px;border:2px dashed var(--lav);border-radius:10px;overflow:hidden;cursor:pointer;color:var(--soft);font-size:12px;margin:0;font-weight:700;background:#fff}.cp img{width:100%;height:100%;object-fit:cover}
+.x{border:0;background:none;cursor:pointer;font-size:13px;padding:0 2px;color:var(--soft)}
+.bar{display:inline-block;vertical-align:middle;width:110px;height:10px;border-radius:99px;background:var(--lav);margin-left:8px;overflow:hidden}.bar i{display:block;height:100%;background:var(--grn)}
+</style>
+</head>
+<body>
+
+<button class="cover" id="cover" aria-label="Mở nhật ký"><div class="cv"><p>✿ ✿ ✿</p><h1>Nhật ký<br>của mình</h1><p id="cvn">chạm để mở</p></div></button>
+<p class="hint" id="hint">Chạm vào bìa để mở sổ 🌸</p>
+
+<div id="book" hidden>
+  <div class="spread" id="sp"><section class="pg" id="pl"></section><section class="pg" id="pr"></section></div>
+  <nav class="nav" aria-label="Lật trang">
+    <button class="btn w" id="nf" title="Trang đầu">⏮</button>
+    <button class="btn l" id="np">◀ Trang trước</button>
+    <span id="pn"></span>
+    <button class="btn l" id="nn">Trang sau ▶</button>
+    <button class="btn w" id="nl" title="Trang mới nhất">⏭ Mới nhất</button>
+    <button class="btn" id="add">＋ Trang mới</button>
+    <button class="btn w" id="cls">📕 Đóng nhật ký</button>
+  </nav>
+</div>
+
+<!-- HŨ ĐỘNG VIÊN -->
+<dialog id="jd">
+  <h2>🫙 Hũ động viên</h2><p class="sm">Chọn ngăn bạn đang cần, rồi bấm vào một viên.</p>
+  <div class="jar" id="jjar"><div class="lid"></div><div class="glass"><button class="sos" id="sos">✚ Viên khẩn cấp</button><div id="jbands"></div></div></div>
+  <div class="row" id="jzones"></div>
+  <p class="sm" id="jcount" style="margin-top:12px"></p>
+  <details><summary>✍️ Tự viết thêm viên mới</summary>
+    <label for="nz">Thả vào ngăn</label><select id="nz"></select>
+    <label for="nf2">Lời trấn an (mặt trước)</label><textarea id="nf2" maxlength="140"></textarea>
+    <label for="nb">Việc làm 60 giây (mặt sau)</label><textarea id="nb" maxlength="160"></textarea>
+    <div class="row"><button class="btn m" id="jadd">💊 Thả vào hũ</button></div><p class="err" id="jm"></p></details>
+  <div class="row"><button class="btn w" onclick="jd.close()">Đóng</button></div>
+</dialog>
+<dialog id="pd">
+  <div class="flip" id="flip"><div class="fi"><div class="face"><small id="zl"></small><p id="pf"></p></div><div class="face bk"><small>Việc làm trong 60 giây</small><p id="pb"></p><div id="tm" hidden>60</div></div></div></div>
+  <div class="row" style="margin-top:0"><button class="btn l" id="fl">Lật xem việc 60 giây ↻</button><button class="btn m" id="go" hidden>▶ Bắt đầu 60 giây</button><button class="btn" id="ok" hidden>Mình làm xong rồi ✓</button></div>
+  <p id="done" style="font-weight:700;min-height:26px;margin:8px 0 0"></p>
+  <div class="row"><button class="btn w" id="rm" hidden>Bỏ viên này khỏi hũ</button><button class="btn w" onclick="pd.close()">Đóng</button></div>
+</dialog>
+<dialog id="sd">
+  <h2>✚ Viên khẩn cấp</h2>
+  <p>Bạn không cần gánh một mình. Hãy gọi hoặc nhắn người dưới đây ngay bây giờ. Nếu bạn nghĩ đến việc làm hại bản thân, hãy gọi 115 hoặc người thân ngay.</p>
+  <div id="cts"></div>
+  <input id="cn" placeholder="Tên người thân / đường dây hỗ trợ" maxlength="40"><input id="cp" type="tel" placeholder="Số điện thoại" style="margin-top:8px">
+  <div class="row"><button class="btn m" id="ca">Lưu số này</button><button class="btn w" onclick="sd.close()">Đóng</button></div>
+</dialog>
+
+<!-- POPUP Ô THỬ THÁCH -->
+<dialog id="chd">
+  <h2>🏆 Ngày <span id="chn"></span></h2>
+  <div class="pbox" style="text-align:left;margin-top:10px"><b>💡 Gợi ý hoạt động hôm nay</b><p id="chs"></p>
+    <div class="row" style="margin:0;justify-content:flex-start"><button class="btn s l" id="chr">Gợi ý khác 🎲</button><button class="btn s m" id="chu">Mình đã làm việc này ✓</button></div></div>
+  <label for="cht" style="text-align:left">Hôm nay mình đã...</label>
+  <textarea id="cht" maxlength="200" placeholder="Hôm nay mình đã..."></textarea>
+  <label class="cp" for="chf" id="chp" style="height:120px;margin-top:8px">＋ Thêm ảnh</label><input type="file" id="chf" accept="image/*" hidden>
+  <div class="row"><button class="btn" id="chsv">💾 Lưu</button><button class="btn w" id="chdl">Xóa ô này</button><button class="btn w" onclick="chd.close()">Đóng</button></div>
+</dialog>
+
+<!-- THƯ TƯƠNG LAI -->
+<dialog id="ld"><h2>💌 Thư gửi tương lai</h2><div id="lv"></div><div class="row"><button class="btn w" onclick="ld.close()">Đóng</button></div></dialog>
+
+<script>
+const $=id=>document.getElementById(id);
+const K={d:'nhatKyData',j:'huDongVien',l:'futureLetters'};
+const rd=(k,f)=>{try{return JSON.parse(localStorage.getItem(k))||f}catch(e){return f}};
+const wr=(k,v)=>{try{localStorage.setItem(k,JSON.stringify(v));return true}catch(e){return false}};
+const esc=s=>String(s==null?'':s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const loc=t=>new Date(t-new Date(t).getTimezoneOffset()*6e4).toISOString().slice(0,16);
+const tdy=()=>loc(Date.now()).slice(0,10);
+const fmt=t=>new Date(t).toLocaleString('vi-VN',{dateStyle:'full',timeStyle:'short'});
+function pic(f,max,cb){const r=new FileReader();r.onload=()=>{const im=new Image();im.onload=()=>{const s=Math.min(1,max/Math.max(im.width,im.height)),c=document.createElement('canvas');c.width=im.width*s;c.height=im.height*s;c.getContext('2d').drawImage(im,0,0,c.width,c.height);cb(c.toDataURL('image/jpeg',.75))};im.src=r.result};r.readAsDataURL(f)}
+
+let D=Object.assign({owner:{},entries:[]},rd(K.d,{}));
+D.chal=Object.assign({title:'',cells:[]},D.chal);
+D.chal.cells=Array.from({length:30},(_,i)=>Object.assign({t:'',p:''},D.chal.cells[i]));
+let J=Object.assign({custom:[],contacts:[],log:{}},rd(K.j,{}));if(!J.contacts.length)J.contacts=[{name:'Cấp cứu y tế',phone:'115',fixed:1}];
+let Lt=rd(K.l,[]),idx=0;
+const saveD=()=>{if(!wr(K.d,D)){const s=$('sv');if(s)s.textContent='Bộ nhớ đầy, hãy bớt ảnh'}else{const s=$('sv');if(s)s.textContent='Đã lưu ✓'}};
+const MOODS=[['😄','Vui'],['🙂','Ổn'],['😐','Bình thường'],['😢','Buồn'],['😫','Kiệt sức']];
+const P=['Điều nhỏ nào hôm nay làm mình mỉm cười, dù chỉ một chút?','Nếu cơ thể mình biết nói, nó sẽ nhắn gì với mình lúc này?','Hôm nay mình đã mang nặng điều gì trong lòng?','Lúc này mình cần gì nhất: nghỉ ngơi, được lắng nghe hay một cái ôm?','Viết ba điều mình biết ơn hôm nay, nhỏ xíu cũng được.','Chuyện gì khiến mình bối rối hôm nay? Cứ viết lộn xộn cũng không sao.','Nếu một người bạn thân gặp đúng chuyện này, mình sẽ nói gì với bạn ấy?','Khoảnh khắc nào hôm nay mình thấy bình yên nhất?','Mình đã làm được điều gì, dù nhỏ, mà muốn tự khen?','Điều gì mình mong ngày mai sẽ nhẹ nhàng hơn?','Hôm nay mình đã nói "có" với điều gì mà thật ra muốn nói "không"?','Tả tâm trạng hôm nay như thời tiết: nắng, mưa, sương mù hay gió?','Một điều mình muốn buông bỏ ngay tối nay là gì?','Hôm nay mình đã chăm sóc bản thân thế nào, dù chỉ một việc nhỏ?','Ai hoặc điều gì khiến mình thấy được ủng hộ gần đây?','Nếu hôm nay là một bài hát, nó có nhịp thế nào và tên là gì?'];
+const EMO=['mệt','lo lắng','buồn','trống rỗng','bực bội','cô đơn','bối rối','biết ơn','nhẹ nhõm','hy vọng','tự hào','bình yên'];
+let pi=Math.floor(Math.random()*P.length);
+const cellHTML=i=>{const c=D.chal.cells[i],ok=c.t.trim()||c.p;return `<button class="cell ${ok?'ok':''}" data-open="${i}" aria-label="Ngày ${i+1}, ${ok?'đã ghi':'chưa ghi'}"${c.p?` style="background-image:url('${c.p}')"`:''}><small>${i+1}</small>${ok?'✓':'＋'}</button>`};
+function chalProg(){const n=D.chal.cells.filter(x=>x.t.trim()||x.p).length,p=$('prog');if(p)p.innerHTML=`Đã ghi ${n}/30 ngày<span class="bar"><i style="width:${n/30*100}%"></i></span>`}
+const WD=['Chủ nhật','Thứ hai','Thứ ba','Thứ tư','Thứ năm','Thứ sáu','Thứ bảy'];
+const wd=s=>s?WD[new Date(s+'T00:00').getDay()]:'';
+const JAR='<svg viewBox="0 0 70 90" width="58" aria-hidden="true"><rect x="16" y="3" width="38" height="9" rx="4" fill="#ffc2d9"/><clipPath id="cp1"><rect x="6" y="11" width="58" height="76" rx="18"/></clipPath><g clip-path="url(#cp1)"><rect x="6" y="11" width="58" height="26" fill="#ffe9ed"/><rect x="6" y="37" width="58" height="26" fill="#fff8dc"/><rect x="6" y="63" width="58" height="26" fill="#e5f8ee"/><ellipse cx="24" cy="26" rx="9" ry="4" fill="#ffb8c4" transform="rotate(-20 24 26)"/><ellipse cx="45" cy="50" rx="9" ry="4" fill="#ffe69a" transform="rotate(15 45 50)"/><ellipse cx="30" cy="75" rx="9" ry="4" fill="#b5ebcf" transform="rotate(-10 30 75)"/></g><rect x="6" y="11" width="58" height="76" rx="18" fill="none" stroke="#fff" stroke-width="3"/></svg>';
+
+/* ---------- bìa & lật trang ---------- */
+if(D.owner.name)$('cvn').textContent='của '+D.owner.name;
+$('cover').onclick=()=>{$('cover').classList.add('open');$('hint').hidden=true;setTimeout(()=>{$('cover').hidden=true;$('book').hidden=false;page()},650)};
+$('cls').onclick=()=>{
+  $('book').hidden=true;idx=0;
+  $('cvn').textContent=D.owner.name?'của '+D.owner.name:'chạm để mở';
+  const c=$('cover');c.hidden=false;c.classList.add('open');void c.offsetWidth;c.classList.remove('open');
+  $('hint').hidden=false;scrollTo(0,0);
+};
+function page(){
+  const L=$('pl'),R=$('pr'),n=D.entries.length;
+  if(idx===0){
+    const o=D.owner,nl=Lt.filter(l=>l.sendAt>Date.now()).length,c=J.log[tdy()]||0,nc=D.chal.cells.filter(x=>x.t.trim()||x.p).length;
+    L.innerHTML=`<h2>🌸 Góc chăm sóc mình</h2><p class="sm">Khi cần, hãy mở một ngăn nhỏ ở đây.</p>
+      <button class="feat" id="oj">${JAR}<span><b>Hũ động viên</b><small>Liều nhỏ cho ngày khó · hôm nay ${c} liều</small></span></button>
+      <button class="feat b" id="ol"><i>💌</i><span><b>Thư gửi tương lai</b><small>${nl} thư đang chờ ngày mở</small></span></button>
+      <button class="feat c" id="oc"><i>🏆</i><span><b>Thử thách 30 ngày</b><small>${nc}/30 ngày đã ghi · bấm để sang trang thử thách</small></span></button>`;
+    const st=D.entries.slice(-7).map(e=>`<span title="${esc(e.date)}">${e.mood!=null?MOODS[e.mood][0]:'·'}</span>`).join('')||'<small>Chưa có trang nào</small>';
+    R.innerHTML=`<h2>Nhật ký của</h2>
+      <label class="ph" for="ph">${o.photo?`<img src="${o.photo}" alt="Ảnh chủ nhật ký">`:'＋ Thêm ảnh'}</label><input type="file" id="ph" accept="image/*" hidden>
+      <label>Tên<input data-k="name" value="${esc(o.name)}" maxlength="40" placeholder="Tên của bạn"></label>
+      <label>Ngày sinh<input type="date" data-k="dob" value="${esc(o.dob)}"></label>
+      <label>Bắt đầu viết từ ngày<input type="date" data-k="since" value="${esc(o.since)}"></label>
+      <label>Lời nhắn đầu sổ<textarea data-k="motto" maxlength="200" placeholder="Một câu bạn muốn nhớ...">${esc(o.motto)}</textarea></label>
+      <label>Tâm trạng 7 trang gần nhất</label><div class="strip">${st}</div><small id="sv">Tự động lưu</small>`;
+  }else if(idx===1){
+    L.innerHTML=`<h2>🏆 Thử thách 30 ngày</h2><p class="sm">Trang cố định của sổ. Bấm vào dấu ＋ của từng ngày để ghi hôm nay mình đã làm gì, thêm ảnh và xem gợi ý hoạt động. Ô đã ghi sẽ có dấu ✓.</p>
+      <label>Thử thách của mình<input data-k="title" value="${esc(D.chal.title)}" maxlength="60" placeholder="Ví dụ: Mỗi ngày đi bộ 15 phút"></label>
+      <p class="sm" id="prog"></p><div class="cgrid">${Array.from({length:15},(_,i)=>cellHTML(i)).join('')}</div>`;
+    R.innerHTML=`<h2>Ngày 16 – 30</h2><div class="cgrid">${Array.from({length:15},(_,i)=>cellHTML(i+15)).join('')}</div>
+      <div class="ft"><small id="sv">Tự động lưu</small><button class="btn w" id="cdall">Xóa tất cả các ô</button></div>`;
+    chalProg();
+  }else{
+    const e=D.entries[idx-2];
+    L.innerHTML=`<label>Ngày<input type="date" data-k="date" value="${esc(e.date)}"></label><p class="wd" id="wd">${wd(e.date)}</p>
+      <label>Mood tracker: hôm nay bạn thấy thế nào?</label>
+      <div class="moods">${MOODS.map((m,i)=>`<button data-m="${i}" aria-pressed="${e.mood===i}"><i>${m[0]}</i>${m[1]}</button>`).join('')}</div>
+      <label class="ph s" for="ep">${e.photo?`<img src="${e.photo}" alt="Ảnh trong nhật ký">`:'＋ Dán một tấm ảnh hôm nay'}</label><input type="file" id="ep" accept="image/*" hidden>`;
+    R.innerHTML=`<div class="pbox"><b>💭 Gợi ý hôm nay</b><p id="pt">${P[pi]}</p>
+      <div class="row" style="margin:0 0 8px;justify-content:flex-start"><button class="btn s l" id="pdraw">Gợi ý khác 🎲</button><button class="btn s m" id="puse">Viết theo gợi ý ✍️</button></div>
+      <small>Chưa biết gọi tên cảm xúc? Chọn một từ:</small><div class="chips">${EMO.map(w=>`<button class="q" data-e="${w}">${w}</button>`).join('')}</div></div>
+      <textarea class="lines" data-k="text" placeholder="Hôm nay mình...">${esc(e.text)}</textarea>
+      <div class="ft"><small id="sv">Tự động lưu</small><button class="btn w" id="dl">Xóa trang này</button></div>`;
+  }
+  $('pn').textContent=idx===0?'Trang đầu':idx===1?'Thử thách 30 ngày':`Trang ${idx-1} / ${n}`;
+  $('nf').disabled=$('np').disabled=idx===0;$('nn').disabled=$('nl').disabled=idx===n+1;
+}
+function go(n){n=Math.max(0,Math.min(D.entries.length+1,n));if(n===idx)return;const s=$('sp');s.className='spread out';setTimeout(()=>{idx=n;pi=Math.floor(Math.random()*P.length);page();s.className='spread in';scrollTo(0,0)},190)}
+$('nf').onclick=()=>go(0);$('np').onclick=()=>go(idx-1);$('nn').onclick=()=>go(idx+1);$('nl').onclick=()=>go(D.entries.length+1);
+$('add').onclick=()=>{D.entries.push({id:'e'+Date.now().toString(36),date:tdy(),mood:null,text:''});saveD();idx=-1;go(D.entries.length+1)};
+
+$('sp').addEventListener('input',e=>{
+  const t=e.target,k=t.dataset.k,ci=t.dataset.ci;
+  if(ci!==undefined){D.chal.cells[ci].t=t.value;t.closest('.cell').classList.toggle('ok',!!(t.value.trim()||D.chal.cells[ci].p));chalProg();saveD();return}
+  if(!k)return;
+  if(idx===0)D.owner[k]=t.value;else if(idx===1)D.chal[k]=t.value;else{D.entries[idx-2][k]=t.value;if(k==='date')$('wd').textContent=wd(t.value)}
+  saveD();
+});
+$('sp').addEventListener('change',e=>{
+  const f=e.target.files&&e.target.files[0];if(!f)return;
+  if(e.target.id==='ph')pic(f,500,d=>{D.owner.photo=d;saveD();page()});
+  if(e.target.id==='ep')pic(f,700,d=>{D.entries[idx-2].photo=d;saveD();page()});
+  if(e.target.dataset.cf!==undefined){const i=+e.target.dataset.cf;pic(f,500,d=>{D.chal.cells[i].p=d;saveD();page()})}
+});
+$('sp').addEventListener('click',e=>{
+  const b=e.target.closest('button');if(!b)return;
+  if(b.id==='oj')openJar();
+  else if(b.id==='oc')go(1);
+  else if(b.dataset.open!==undefined)openCh(+b.dataset.open);
+  else if(b.id==='ol'){lm='list';lr();ld.showModal()}
+  else if(b.dataset.m!==undefined){const en=D.entries[idx-2];en.mood=en.mood===+b.dataset.m?null:+b.dataset.m;saveD();page()}
+  else if(b.id==='dl'){
+    if(b.dataset.c){D.entries.splice(idx-2,1);saveD();idx=Math.min(idx,D.entries.length+1);page()}
+    else{b.dataset.c=1;b.textContent='Bấm lần nữa để xóa'}
+  }
+  else if(b.dataset.cd!==undefined){
+    const i=+b.dataset.cd;
+    if(b.dataset.c){D.chal.cells[i]={t:'',p:''};saveD();page()}
+    else{b.dataset.c=1;b.textContent='Xóa?'}
+  }
+  else if(b.id==='cdall'){
+    if(b.dataset.c){D.chal.cells=D.chal.cells.map(()=>({t:'',p:''}));saveD();page()}
+    else{b.dataset.c=1;b.textContent='Bấm lần nữa để xóa hết'}
+  }
+  else if(b.id==='pdraw'){pi=(pi+1+Math.floor(Math.random()*(P.length-1)))%P.length;$('pt').textContent=P[pi]}
+  else if(b.id==='puse')ins('💭 '+P[pi]+'\n');
+  else if(b.dataset.e!==undefined)ins('Mình đang cảm thấy '+b.dataset.e+', vì ');
+});
+function ins(s){const t=document.querySelector('textarea.lines');if(!t)return;t.value+=(t.value&&!t.value.endsWith('\n')?'\n':'')+s;t.dispatchEvent(new Event('input',{bubbles:true}));t.focus()}
+
+/* ---------- popup thử thách ---------- */
+const CH=['Uống đủ nước và ghi lại số cốc.','Đi bộ 10 phút ngoài trời.','Dọn gọn một góc bàn hoặc một ngăn kéo.','Gửi một lời hỏi thăm cho người mình quý.','Viết ra 3 điều mình biết ơn.','Đi ngủ sớm hơn 30 phút.','Nghe một bài hát mình yêu và ngồi yên nghe hết.','Đọc 10 trang sách.','Pha một thức uống hoặc nấu một món mình thích.','Tắt điện thoại 30 phút trước khi ngủ.','Vươn vai và giãn cơ 5 phút.','Viết một lời khen dành cho chính mình.','Chụp một thứ đẹp mình bắt gặp hôm nay.','Học một điều mới thật nhỏ, như một từ vựng hay một mẹo.','Làm một việc tử tế cho ai đó.','Dọn bớt tin nhắn hoặc ảnh cũ trong điện thoại.','Ngồi thở chậm 3 phút.','Thử đi một con đường mới.','Viết ra một nỗi lo rồi nghĩ bước nhỏ đầu tiên để gỡ nó.','Ăn một bữa thật chậm, không nhìn màn hình.','Ra ngoài ngắm trời 5 phút.','Làm 10 phút cho việc mình đã hoãn từ lâu.','Viết một lá thư ngắn cho mình của tuần sau.','Sắp xếp hoặc trang trí một góc nhỏ cho đẹp.','Nhắn lời cảm ơn một người đã giúp mình.','Làm một điều mình thích mà không cần lý do.','Xem lại ảnh hoặc nhật ký những ngày qua.','Tặng bản thân một phần thưởng nhỏ.','Gọi hoặc gặp một người khiến mình thấy dễ chịu.','Nhìn lại 30 ngày và viết điều mình tự hào nhất.'];
+let chI=0,chP='';
+function chPrev(){$('chp').innerHTML=chP?`<img src="${chP}" alt="Ảnh ngày ${chI+1}">`:'＋ Thêm ảnh'}
+function openCh(i){
+  chI=i;const c=D.chal.cells[i];chP=c.p;
+  $('chn').textContent=i+1;$('cht').value=c.t;$('chs').textContent=CH[i];chPrev();
+  const b=$('chdl');delete b.dataset.c;b.textContent='Xóa ô này';chd.showModal();
+}
+$('chf').onchange=e=>{const f=e.target.files[0];e.target.value='';if(f)pic(f,600,d=>{chP=d;chPrev()})};
+$('chr').onclick=()=>{let j;do{j=Math.floor(Math.random()*CH.length)}while(CH[j]===$('chs').textContent);$('chs').textContent=CH[j]};
+$('chu').onclick=()=>{const t=$('cht'),s=$('chs').textContent.replace(/\.$/,'');t.value+=(t.value&&!/\s$/.test(t.value)?' ':'')+'Mình đã '+s.charAt(0).toLowerCase()+s.slice(1)+'. ';t.focus()};
+$('chsv').onclick=()=>{D.chal.cells[chI]={t:$('cht').value.trim(),p:chP};saveD();chd.close();page()};
+$('chdl').onclick=()=>{
+  const b=$('chdl');
+  if(b.dataset.c){D.chal.cells[chI]={t:'',p:''};saveD();chd.close();page()}
+  else{b.dataset.c=1;b.textContent='Bấm lần nữa để xóa'}
+};
+
+/* ---------- hũ động viên ---------- */
+const Z={red:['🔴','Đang hoảng'],yel:['🟡','Mệt mỏi'],grn:['🟢','Muốn tiến một bước']};
+const DEF=[
+['red','Bạn đang an toàn trong khoảnh khắc này. Cảm giác này rồi sẽ qua.','Thở nhịp 4-6: hít vào 4 giây, thở ra 6 giây, lặp lại 6 lần.'],
+['red','Tim đập nhanh không có nghĩa là có chuyện xấu.','Đặt tay lên ngực, nói thầm "mình ổn", gọi tên 5 món đồ bạn thấy quanh phòng.'],
+['red','Bạn không cần giải quyết mọi thứ ngay lúc này.','Đặt hai chân chạm sàn, ấn nhẹ xuống 10 lần và cảm nhận sức nặng cơ thể.'],
+['red','Bạn không phải đối mặt chuyện này một mình.','Nhắn một người tin cậy: "Mình đang không ổn, nói chuyện với mình chút được không?"'],
+['yel','Mệt không phải là yếu đuối. Bạn đã mang nhiều thứ trong thời gian dài.','Uống một cốc nước và ngồi yên 60 giây, không làm gì khác.'],
+['yel','Hôm nay chỉ cần đủ, không cần giỏi nhất.','Chọn đúng 1 việc nhỏ nhất, gác mọi việc còn lại sang ngày mai.'],
+['yel','Bạn được phép nghỉ mà không cần lý do.','Nhắm mắt, thả lỏng vai và thở dài ra 5 lần.'],
+['yel','Bạn đã cố gắng nhiều hơn bạn nghĩ.','Viết 3 điều bạn đã làm được tuần này, dù rất nhỏ.'],
+['grn','Một bước nhỏ cũng là đang tiến lên.','Làm đúng 1 việc trong 2 phút: dọn bàn, trả lời một tin nhắn hoặc mở việc cần làm.'],
+['grn','Bạn không cần thấy rõ cả con đường.','Viết ra bước tiếp theo, chỉ một bước, bằng một câu ngắn.'],
+['grn','Bắt đầu dở còn hơn không bắt đầu.','Mở việc cần làm và viết dòng đầu tiên, dù chưa hay.'],
+['grn','Hãy tự thưởng cho mình vì đã dám thử.','Ghi một điều bạn tự hào hôm nay lên tờ giấy nhớ.']
+].map((a,i)=>({id:'d'+i,z:a[0],f:a[1],b:a[2]}));
+let act=null,cur=null,timer=null,counted=false;
+const saveJ=()=>wr(K.j,J), allP=()=>[...DEF,...J.custom.map(p=>({...p,cu:1}))];
+function openJar(){act=null;jr();jd.showModal()}
+jd.addEventListener('close',()=>{if(idx===0&&!$('book').hidden)page()});
+function jr(){
+  $('jjar').dataset.a=act||'';
+  $('jbands').innerHTML=Object.keys(Z).map(z=>`<div class="band ${z}"><span class="tag">${Z[z][0]} ${Z[z][1]}</span><div class="pills">`+
+    allP().filter(p=>p.z===z).map(p=>{const h=[...p.id].reduce((a,c)=>a+c.charCodeAt(0),0);return `<button class="pill" style="--r:${(h*37%80)-40}deg" data-id="${p.id}" aria-label="Viên ${Z[z][1]}">${p.cu?'♥':''}</button>`}).join('')+'</div></div>').join('');
+  $('jzones').innerHTML=Object.keys(Z).map(z=>`<button class="z ${z}" data-z="${z}" aria-pressed="${act===z}">${Z[z][0]} ${Z[z][1]}</button>`).join('');
+  const n=J.log[tdy()]||0;$('jcount').textContent=n?`Hôm nay bạn đã uống ${n} liều 💊`:'Hôm nay chưa uống liều nào.';
+}
+$('jbands').onclick=e=>{const b=e.target.closest('.pill');if(b)openPill(b.dataset.id)};
+$('jzones').onclick=e=>{const b=e.target.closest('.z');if(b){act=act===b.dataset.z?null:b.dataset.z;jr()}};
+function openPill(id){
+  cur=allP().find(p=>p.id===id);if(!cur)return;clearInterval(timer);counted=false;
+  pd.querySelectorAll('.face').forEach(f=>f.style.setProperty('--c',`var(--${cur.z})`));
+  $('zl').textContent=Z[cur.z][0]+' '+Z[cur.z][1];$('pf').textContent=cur.f;$('pb').textContent=cur.b;
+  $('flip').classList.remove('on');$('tm').hidden=true;$('fl').textContent='Lật xem việc 60 giây ↻';$('go').hidden=$('ok').hidden=true;
+  $('done').textContent='';$('rm').hidden=!cur.cu;$('rm').textContent='Bỏ viên này khỏi hũ';pd.showModal();
+}
+$('fl').onclick=()=>{const on=$('flip').classList.toggle('on');$('fl').textContent=on?'Lật lại lời trấn an ↻':'Lật xem việc 60 giây ↻';$('go').hidden=$('ok').hidden=!on};
+function finish(){clearInterval(timer);if(counted)return;counted=true;J.log[tdy()]=(J.log[tdy()]||0)+1;saveJ();jr();$('tm').hidden=true;$('done').textContent='Xong rồi, bạn vừa uống 1 liều 💊 Bạn làm tốt lắm.'}
+$('go').onclick=()=>{clearInterval(timer);let t=60;$('tm').hidden=false;$('tm').textContent=t;timer=setInterval(()=>{$('tm').textContent=--t;if(t<=0)finish()},1000)};
+$('ok').onclick=finish;pd.addEventListener('close',()=>clearInterval(timer));
+$('rm').onclick=()=>{if($('rm').textContent.startsWith('Bấm')){J.custom=J.custom.filter(p=>p.id!==cur.id);saveJ();pd.close();jr()}else $('rm').textContent='Bấm lần nữa để bỏ viên này'};
+$('nz').innerHTML=Object.keys(Z).map(z=>`<option value="${z}">${Z[z][0]} ${Z[z][1]}</option>`).join('');
+$('jadd').onclick=()=>{const f=$('nf2').value.trim(),b=$('nb').value.trim();if(!f||!b){$('jm').textContent='Hãy viết cả hai mặt của viên thuốc nhé.';return}
+  J.custom.push({id:'c'+Date.now().toString(36),z:$('nz').value,f,b});saveJ();$('nf2').value=$('nb').value='';$('jm').textContent='Đã thả vào hũ 💊';act=$('nz').value;jr()};
+function cr(){$('cts').innerHTML=J.contacts.map((c,i)=>`<div class="ct"><b>${esc(c.name)}</b><a href="tel:${esc(c.phone)}">📞 ${esc(c.phone)}</a>${c.fixed?'':`<button aria-label="Xóa số này" onclick="J.contacts.splice(${i},1);saveJ();cr()">×</button>`}</div>`).join('')}
+$('sos').onclick=()=>{cr();sd.showModal()};
+$('ca').onclick=()=>{const n=$('cn').value.trim(),p=$('cp').value.replace(/[^\d+]/g,'');if(!n||p.length<3)return;J.contacts.push({name:n,phone:p});saveJ();$('cn').value=$('cp').value='';cr()};
+
+/* ---------- thư gửi tương lai ---------- */
+let lm='list',lmedia=[],rid=null;
+const mh=m=>m.t==='img'?`<img src="${m.src}" alt="">`:m.t==='yt'?`<iframe src="https://www.youtube.com/embed/${esc(m.src)}" allowfullscreen></iframe>`:`<video controls src="${esc(m.src)}"></video>`;
+function lr(){
+  const v=$('lv'),now=Date.now();
+  if(lm==='new'){
+    lmedia=[];
+    v.innerHTML=`<label>Gmail người nhận<input id="lt" type="email" placeholder="ban@gmail.com"></label>
+    <label>Thời gian nhận thư<input id="lw" type="datetime-local" min="${loc(now+6e4)}"></label>
+    <div class="chips">${[['Ngày mai',1],['1 tuần',7],['1 tháng',30],['1 năm',365]].map(a=>`<button class="q" onclick="qk(${a[1]})">${a[0]}</button>`).join('')}</div>
+    <label>Nội dung thư<textarea id="lb" style="min-height:130px" placeholder="Gửi mình của những ngày sau..."></textarea></label>
+    <div class="row"><button class="btn l" onclick="$('li').click()">🖼️ Chèn ảnh</button><input id="li" type="file" accept="image/*" multiple hidden></div><div class="prev" id="lp"></div>
+    <div class="row"><button class="btn" onclick="sl()">💌 Lưu thư</button><button class="btn w" onclick="lm='list';lr()">Quay lại</button></div><p class="err" id="le"></p>`;
+    $('li').onchange=e=>{[...e.target.files].forEach(f=>pic(f,800,d=>{lmedia.push({t:'img',src:d});$('lp').innerHTML=lmedia.map(m=>mh(m)).join('')}));e.target.value=''};
+  }else if(lm==='read'){
+    const l=Lt.find(x=>x.id===rid);if(!l){lm='list';return lr()}
+    v.innerHTML=`<p class="sm">Viết ngày ${fmt(l.created)}</p><div class="rd">${esc(l.body)}${(l.media||[]).map(mh).join('')}</div>
+    <div class="row"><button class="btn m" onclick="gm('${l.id}')">Gửi vào Gmail</button><button class="btn w" onclick="lm='list';lr()">Quay lại</button></div>`;
+  }else{
+    const a=[...Lt].sort((x,y)=>x.sendAt-y.sendAt);
+    v.innerHTML=`<div class="row" style="margin:6px 0 10px"><button class="btn" onclick="lm='new';lr()">✏️ Viết thư mới</button></div>`+
+    (a.length?a.map(l=>{const due=l.sendAt<=now;return `<div class="lc"><i style="font-size:30px;font-style:normal">${due?'💖':'💌'}</i><div><b>${esc(l.title||'Thư gửi chính mình')}</b><small style="display:block">Tới ${esc(l.to)}</small><small>${due?'Đã đến ngày':'Còn '+Math.ceil((l.sendAt-now)/864e5)+' ngày'} · ${fmt(l.sendAt)}</small></div>
+      ${due?`<button class="btn m" onclick="rid='${l.id}';lm='read';lr()">Mở</button>`:''}<button class="btn w" onclick="dlet(this,'${l.id}')">Xóa</button></div>`}).join(''):'<p class="sm">Chưa có thư nào. Viết lá đầu tiên nhé 🌱</p>');
+  }
+}
+function qk(d){const t=new Date();t.setDate(t.getDate()+d);t.setHours(9,0,0,0);$('lw').value=loc(t.getTime())}
+function sl(){
+  const to=$('lt').value.trim(),w=$('lw').value,b=$('lb').value.trim(),e=$('le'),at=new Date(w).getTime();
+  if(!/^\S+@\S+\.\S+$/.test(to))return e.textContent='Hãy nhập Gmail người nhận hợp lệ.';
+  if(!w||at<=Date.now())return e.textContent='Hãy chọn thời gian ở tương lai.';
+  if(!b&&!lmedia.length)return e.textContent='Thư còn trống, viết vài dòng nhé.';
+  Lt.push({id:'l'+Date.now().toString(36),to,sendAt:at,body:b,media:lmedia,created:Date.now()});
+  if(!wr(K.l,Lt)){Lt.pop();return e.textContent='Bộ nhớ đầy, hãy bớt ảnh rồi lưu lại.'}
+  lm='list';lr();
+}
+function dlet(b,id){if(b.dataset.c){Lt=Lt.filter(x=>x.id!==id);wr(K.l,Lt);lr()}else{b.dataset.c=1;b.textContent='Bấm lần nữa'}}
+function gm(id){const l=Lt.find(x=>x.id===id);if(l)window.open('https://mail.google.com/mail/?view=cm&fs=1&to='+encodeURIComponent(l.to)+'&su='+encodeURIComponent(l.title||'Thư gửi chính mình')+'&body='+encodeURIComponent(l.body),'_blank')}
+ld.addEventListener('close',()=>{if(idx===0&&!$('book').hidden)page()});
+</script>
+</body>
+</html>
